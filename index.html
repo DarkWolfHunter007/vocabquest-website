@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VocabQuest: crosswords that teach you English words</title>
+<meta name="description" content="VocabQuest is a word game with crosswords, word searches and a daily puzzle that teach everyday English words with their meanings. Play a level here.">
+<meta name="theme-color" content="#070a1e">
+<meta property="og:title" content="VocabQuest">
+<meta property="og:description" content="Crosswords that teach you everyday English words. Play a level right on the page.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://darkwolfhunter007.github.io/vocabquest-website/">
+<meta property="og:image" content="https://darkwolfhunter007.github.io/vocabquest-website/assets/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/icon-64.png" sizes="64x64">
+<link rel="apple-touch-icon" href="assets/img/icon-192.png">
+<link rel="preload" href="assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#play">Skip to the puzzle</a>
+<div class="top"><div class="wrap">
+  <a class="brand" href="./"><img src="assets/img/mark.webp" width="264" height="160" alt="">VocabQuest</a>
+  <nav aria-label="Main"><a href="#how" class="hide">How it plays</a><a href="#themes" class="hide">Themes</a><a href="privacy/">Privacy</a><a href="terms/">Terms</a></nav>
+</div></div>
+
+<section class="hero" id="top">
+  <div class="drift" aria-hidden="true">
+    <i class="e" style="--s:58px;--r:-14deg;--t:7s">E</i><i class="q" style="--x:45%;--y:7%;--s:46px;--r:12deg;--t:9s">A</i>
+    <i class="v" style="--x:94%;--y:5%;--s:64px;--r:16deg;--t:8s">W</i><i style="--x:49%;--y:86%;--s:54px;--r:-10deg;--t:10s">R</i>
+    <i class="q" style="--x:1%;--y:90%;--s:50px;--r:10deg;--t:8.5s">N</i><i style="--x:96%;--y:91%;--s:52px;--r:-16deg;--t:9.5s">S</i>
+    <i class="v" style="--x:26%;--y:93%;--s:38px;--r:18deg;--t:7.5s">D</i><i style="--x:47%;--y:48%;--s:34px;--r:20deg;--t:11s;--o:.7">O</i>
+  </div>
+  <div class="wrap">
+    <div>
+      <div class="logo" id="logo"><img src="assets/img/logo.webp" width="1080" height="720" alt="VocabQuest crossword puzzles" fetchpriority="high"></div>
+      <h1>Crosswords that teach you English</h1>
+      <p class="lead">Every clue is a meaning and every answer is a word worth knowing. Solve it, and it goes into your word book with its sound and an example.</p>
+      <div class="cta"><a class="btn" href="#play" id="start">Play level 1</a><span class="soon"><b>Coming to Android.</b> Not in the store yet.</span></div>
+    </div>
+
+    <div class="game" id="play" tabindex="-1" aria-label="Playable crossword">
+      <header>
+        <strong id="lvl"></strong>
+        <button class="hint" id="hint" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-4 12.7V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.3A7 7 0 0 0 12 2ZM9 20h6v1a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1v-1Z"/></svg>Hint</button>
+      </header>
+      <div class="play">
+        <div class="board" id="board"></div>
+        <div class="clue">
+          <button class="arrow" id="prev" type="button" aria-label="Previous clue"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+          <div aria-live="polite"><b id="where"></b><p id="clue"></p></div>
+          <button class="arrow" id="next" type="button" aria-label="Next clue"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+        </div>
+        <div class="keys" id="keys"></div>
+      </div>
+      <div class="done" id="done" tabindex="-1">
+        <div class="stars" aria-hidden="true"></div>
+        <h3 id="doneTitle"></h3>
+        <ul class="got" id="got"></ul>
+        <button class="btn" id="again" type="button"></button>
+      </div>
+      <noscript><p>This puzzle needs JavaScript. The rest of the page works without it.</p></noscript>
+    </div>
+  </div>
+</section>
+
+<div class="roll" id="roll" aria-hidden="true"></div>
+
+<main>
+<section class="how" id="how">
+  <div class="wrap">
+    <h2 class="head">You meet each word more than once, so it stays</h2>
+    <div class="story">
+      <div>
+        <div class="step now" data-s="crossword"><h3>Solve it from its meaning</h3><p>The clue is what the word means. Tap the speaker to hear the clue read out, and use a hint when you’re stuck.</p></div>
+        <div class="step" data-s="search"><h3>Find it again in a word search</h3><p>Clearing a crossword opens its word search, where the same words hide in the grid and you find them by meaning.</p></div>
+        <div class="step" data-s="words"><h3>Keep it in your word book</h3><p>Every word you find is saved with its meaning, how to say it and a sentence. Flashcards then bring the words back for review, at longer and longer gaps.</p></div>
+        <div class="step" data-s="journey"><h3>Watch the path open up</h3><p>Levels run from first words like moon and door up to opportunity and government, and the map shows how far you’ve come.</p></div>
+      </div>
+      <div class="stick"><div class="phone" id="storyPhone"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="facts" aria-label="What’s in the game">
+  <div class="wrap"><dl>
+    <div><dt>words in the word book</dt><dd data-n="556">556</dd></div>
+    <div><dt>crossword levels</dt><dd data-n="50">50</dd></div>
+    <div><dt>word searches to match</dt><dd data-n="50">50</dd></div>
+    <div><dt>new daily puzzle, free to play</dt><dd>1</dd></div>
+  </dl></div>
+</section>
+
+<section class="themes" id="themes">
+  <div class="wrap">
+    <div>
+      <h2>Six looks for your game</h2>
+      <p>Tap one. This part of the page changes with it, just like the game does.</p>
+      <div class="pick" id="pick" role="group" aria-label="Game themes"></div>
+    </div>
+    <div class="halo"><div class="phone" id="themePhone"></div></div>
+  </div>
+</section>
+
+<section class="daily">
+  <div class="rays" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="phone"><img class="show" src="assets/img/chest.webp" width="720" height="1558" loading="lazy" alt="The daily bonus screen: a treasure chest opens and gives 19 coins on day 13 of a streak"></div>
+    <div>
+      <h2>Come back tomorrow for a fresh puzzle</h2>
+      <p>A new five-word crossword arrives at midnight, the same one for everyone. Finish a puzzle each day to grow your streak, and the chest grows with it, up to 19 coins a day.</p>
+      <ul aria-hidden="true"><li><small>Day</small>1</li><li><small>Day</small>2</li><li><small>Day</small>3</li><li><small>Day</small>4</li><li><small>Day</small>5</li><li><small>Day</small>6</li><li><small>Day</small>7</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="fair">
+  <div class="wrap">
+    <h2>Fair to play, clear about your data</h2>
+    <div class="cols">
+      <div><h3>No account needed</h3><p>Your progress is kept on your phone. Signing in with Google is optional, and we don’t run a server that collects it.</p></div>
+      <div><h3>Ads that wait</h3><p>The game is free with ads. None between levels until you’ve won 10, and never right after a loss. A one-time purchase removes them.</p></div>
+      <div><h3>You choose</h3><p>Gameplay stats are off unless you’re 18 or older and say yes. You can erase everything on your phone from Settings.</p></div>
+    </div>
+    <p class="more"><a href="privacy/">Privacy policy</a><a href="terms/">Terms and Conditions</a><a href="delete-data/">Delete your data</a></p>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="logo"><img src="assets/img/logo.webp" width="1080" height="720" loading="lazy" alt=""></div>
+    <nav aria-label="Footer"><a href="#play">Play level 1</a><a href="privacy/">Privacy policy</a><a href="terms/">Terms and Conditions</a><a href="delete-data/">Delete your data</a></nav>
+    <p>VocabQuest is made in India. Pictures on this page are from the game while it’s being tested.</p>
+  </div>
+</footer>
+<canvas id="confetti" hidden aria-hidden="true"></canvas>
+<script src="assets/site.js" defer></script>
+</body>
+</html>
