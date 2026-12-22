@@ -222,6 +222,16 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .field .steps{min-height:104px}
 .field input:focus,.field textarea:focus{border-color:#3d2be0;outline:3px solid #0a84ff;outline-offset:2px}
 .field small,.doc .hush{display:block;font-size:15px;color:#5a5f8c;margin-top:6px}
+.doc p.name{font-weight:700;margin-bottom:8px}
+.field #shotView{max-width:150px;max-height:260px;border-radius:14px;border:2px solid #cdd1ee;margin-bottom:12px}
+.shot{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.pick-shot,.drop{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 20px;border-radius:14px;border:2px dashed #3d2be0;color:#3d2be0;font-weight:700;background:none;overflow:hidden}
+.pick-shot input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;cursor:pointer}
+.pick-shot:has(:focus-visible){outline:3px solid #0a84ff;outline-offset:3px}
+.pick-shot:hover,.drop:hover{background:#3d2be014}
+.drop{border:0;color:inherit;text-decoration:underline;text-underline-offset:4px}
+.field .tick{display:flex;align-items:flex-start;gap:12px;margin-top:10px;padding:10px 0;line-height:1.45;cursor:pointer}
+.field .tick input{flex:none;width:24px;height:24px;min-height:0;margin:0;padding:0;border-radius:7px;accent-color:#3d2be0}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .doc form .btn{justify-self:start}
@@ -234,5 +244,6 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 @media(prefers-color-scheme:dark){
   .doc .opt,.field small,.doc .hush{color:#a6aedb}.kinds label{border-color:#3a4070}.kinds label:has(:checked){border-color:#9db4ff;background:#1d2350;color:#dfe4ff}
   .field input,.field textarea{border-color:#5d659c}.field input:focus,.field textarea:focus{border-color:#9db4ff}.doc .bad{border-color:#ff7b81}
+  .pick-shot{border-color:#9db4ff;color:#9db4ff}.field #shotView{border-color:#3a4070}
 }
 @media print{.top,.foot,.doc aside{display:none}.doc .title{background:none;color:#000;padding:0}.doc .title p{color:#000}}

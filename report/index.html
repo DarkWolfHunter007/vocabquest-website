@@ -36,6 +36,16 @@
       <textarea id="text" name="text" required maxlength="2000" aria-describedby="textHelp"></textarea>
       <small id="textHelp">Please leave out names, emails, phone numbers and anything private.</small>
     </div>
+    <div class="field">
+      <p class="name" id="shotName">Screenshot<span class="opt" id="shotOpt" hidden> (optional)</span></p>
+      <img id="shotView" alt="Your screenshot" hidden>
+      <div class="shot">
+        <label class="pick-shot"><input type="file" id="shot" accept="image/*" aria-describedby="shotHelp"><span id="shotDo">Add a screenshot</span></label>
+        <button type="button" class="drop" id="shotDrop" hidden>Remove</button>
+      </div>
+      <small id="shotHelp">Crop out anything private first, like names or messages.</small>
+      <label class="tick" data-bug><input type="checkbox" id="crash" name="crash"><span>The game crashed or won’t open, so I can’t take one</span></label>
+    </div>
     <div class="field" data-bug>
       <label class="name" for="steps">How can we make it happen again? <span class="opt">(optional)</span></label>
       <textarea id="steps" name="steps" class="steps" maxlength="1000"></textarea>
@@ -61,6 +71,7 @@
   <div class="sent" id="sent" tabindex="-1" hidden>
     <h2>Thanks, your report is in</h2>
     <p>It’s saved in the developer’s list. Thank you for helping to make the game better.</p>
+    <p id="lost" hidden>Your screenshot couldn’t be saved, but your words were. If the picture matters, please send another report with it later.</p>
     <button class="btn" id="more" type="button">Send another</button>
   </div>
 </main>
