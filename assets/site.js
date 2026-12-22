@@ -171,14 +171,6 @@ if (!calm && matchMedia('(hover: hover)').matches) $('top').addEventListener('po
   const s = $('logo').style; s.setProperty('--ry', (e.clientX / innerWidth - .5) * 16 + 'deg'); s.setProperty('--rx', (.5 - e.clientY / innerHeight) * 12 + 'deg');
 });
 
-// ---- Words from the levels, rolling past ----
-const ROWS = ['MOON DOOR FAMILY LESSON STREET PROUD WEATHER BRIDGE ISLAND ENERGY FREEDOM LIBRARY', 'JOURNEY OCEAN MARKET SCIENCE VILLAGE CLIMATE SUCCESS QUESTION SHADOW TICKET CITIZEN OPPORTUNITY'];
-for (const row of ROWS) {
-  const d = el('div');
-  for (let k = 0; k < 2; k++) for (const w of row.split(' ')) { const s = el('span'); for (const ch of w) s.append(el('b', '', ch)); d.append(s); }
-  $('roll').append(d);
-}
-
 // ---- Story: the phone shows the step you're reading ----
 const pic = (src, alt, show) => { const i = new Image(720, 1558); i.loading = 'lazy'; i.decoding = 'async'; i.src = 'assets/img/' + src + '.webp'; i.alt = alt; if (show) i.className = 'show'; return i; };
 const ALT = { crossword: 'A crossword with three words solved', search: 'A word search with moon and read found', words: 'The word book, listing words with meanings', journey: 'The journey map, 21 of 50 levels done' };
