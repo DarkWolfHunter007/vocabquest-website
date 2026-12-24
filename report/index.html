@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Report a bug or share an idea: VocabQuest</title>
+<meta name="description" content="Tell us about a problem in VocabQuest, or an idea to make it better. No account needed.">
+<meta name="theme-color" content="#070a1e">
+<link rel="canonical" href="https://darkwolfhunter007.github.io/vocabquest-website/report/">
+<link rel="icon" href="../assets/img/icon-64.png" sizes="64x64">
+<link rel="stylesheet" href="../assets/site.css?v=3">
+</head>
+<body class="doc">
+<a class="skip" href="#form">Skip to the form</a>
+<div class="top"><div class="wrap">
+  <a class="brand" href="../"><img src="../assets/img/mark.webp" width="264" height="160" alt="">VocabQuest</a>
+  <nav aria-label="Main"><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a></nav>
+</div></div>
+<header class="title"><div class="wrap">
+  <h1>Report a bug or share an idea</h1>
+  <p>Your report goes to the developer’s private list. You don’t need an account.</p>
+</div></header>
+<main class="wrap" style="grid-template-columns:minmax(0,1fr)">
+  <form id="form" novalidate>
+    <fieldset>
+      <legend>What is it?</legend>
+      <div class="kinds">
+        <label><input type="radio" name="type" value="bug" checked>Bug</label>
+        <label><input type="radio" name="type" value="feature">Feature idea</label>
+        <label><input type="radio" name="type" value="improvement">Improvement</label>
+        <label><input type="radio" name="type" value="other">Other</label>
+      </div>
+    </fieldset>
+    <div class="field">
+      <label class="name" for="text" id="textName">What went wrong?</label>
+      <textarea id="text" name="text" required maxlength="2000" aria-describedby="textHelp"></textarea>
+      <small id="textHelp">Please leave out names, emails, phone numbers and anything private.</small>
+    </div>
+    <div class="field">
+      <p class="name" id="shotName">Screenshot<span class="opt" id="shotOpt" hidden> (optional)</span></p>
+      <img id="shotView" alt="Your screenshot" hidden>
+      <div class="shot">
+        <label class="pick-shot"><input type="file" id="shot" accept="image/*" aria-describedby="shotHelp"><span id="shotDo">Add a screenshot</span></label>
+        <button type="button" class="drop" id="shotDrop" hidden>Remove</button>
+      </div>
+      <small id="shotHelp">Crop out anything private first, like names or messages.</small>
+      <label class="tick" data-bug><input type="checkbox" id="crash" name="crash"><span>The game crashed or won’t open, so I can’t take one</span></label>
+    </div>
+    <div class="field" data-bug>
+      <label class="name" for="steps">How can we make it happen again? <span class="opt">(optional)</span></label>
+      <textarea id="steps" name="steps" class="steps" maxlength="1000"></textarea>
+    </div>
+    <div class="pair" data-bug>
+      <div class="field">
+        <label class="name" for="phone">Your phone <span class="opt">(optional)</span></label>
+        <input id="phone" name="phone" maxlength="80" autocomplete="off" aria-describedby="phoneHelp">
+        <small id="phoneHelp">Model and Android version</small>
+      </div>
+      <div class="field">
+        <label class="name" for="version">Game version <span class="opt">(optional)</span></label>
+        <input id="version" name="version" maxlength="20" autocomplete="off" aria-describedby="versionHelp">
+        <small id="versionHelp">At the bottom of the game’s Settings</small>
+      </div>
+    </div>
+    <div class="trap" aria-hidden="true"><label for="nickname">Leave this empty</label><input id="nickname" name="nickname" tabindex="-1" autocomplete="off"></div>
+    <p class="bad" id="bad" role="alert" tabindex="-1"></p>
+    <button class="btn" id="send" type="submit" disabled>Send report</button>
+    <p class="hush" id="hush" role="status">We can’t reply to reports. To ask about your data or have it deleted, see <a href="../delete-data/">Delete your data</a>. The <a href="../privacy/#this-website">privacy policy</a> says where reports are kept.</p>
+    <noscript><p class="bad">This form needs JavaScript.</p></noscript>
+  </form>
+  <div class="sent" id="sent" tabindex="-1" hidden>
+    <h2>Thanks, your report is in</h2>
+    <p>It’s saved in the developer’s list. Thank you for helping to make the game better.</p>
+    <p id="lost" hidden>Your screenshot couldn’t be saved, but your words were. If the picture matters, please send another report with it later.</p>
+    <button class="btn" id="more" type="button">Send another</button>
+  </div>
+</main>
+<footer class="foot"><div class="wrap">
+  <nav aria-label="Footer"><a href="../">Home</a><a href="../privacy/">Privacy policy</a><a href="../terms/">Terms and Conditions</a><a href="../delete-data/">Delete your data</a><a href="../report/" aria-current="page">Report a bug</a></nav>
+</div></footer>
+<script src="../assets/report.js?v=1" defer></script>
+</body>
+</html>

@@ -206,4 +206,44 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 @media(prefers-color-scheme:dark){
   .doc,.doc main{background-color:#0b0e24;color:#e4e7fb}.doc aside a,.doc .note{color:#a6aedb}.doc .note{border-color:#2b3060}.doc article a,.doc aside a:hover{color:#9db4ff}
 }
+/* report a bug or share an idea */
+.doc [hidden]{display:none}
+.doc form{display:grid;gap:26px;max-width:620px}
+.doc fieldset{border:0;margin:0;padding:0}
+.doc legend,.doc label.name{display:block;padding:0;font-weight:700;margin-bottom:8px}
+.doc .opt{font-weight:500;color:#5a5f8c}
+.kinds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kinds label{position:relative;display:flex;align-items:center;min-height:56px;padding:10px 16px;border-radius:16px;border:2px solid #cdd1ee;font-weight:700;cursor:pointer;line-height:1.25}
+.kinds input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.kinds label:has(:checked){border-color:#3d2be0;background:#eeecff;color:#3d2be0}
+.kinds label:has(:focus-visible){outline:3px solid #0a84ff;outline-offset:3px}
+.field input,.field textarea{display:block;width:100%;font:inherit;color:inherit;background:transparent;border:2px solid #8f95c4;border-radius:14px;padding:12px 14px;min-height:52px}
+.field textarea{min-height:150px;resize:vertical}
+.field .steps{min-height:104px}
+.field input:focus,.field textarea:focus{border-color:#3d2be0;outline:3px solid #0a84ff;outline-offset:2px}
+.field small,.doc .hush{display:block;font-size:15px;color:#5a5f8c;margin-top:6px}
+.doc p.name{font-weight:700;margin-bottom:8px}
+.field #shotView{max-width:150px;max-height:260px;border-radius:14px;border:2px solid #cdd1ee;margin-bottom:12px}
+.shot{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.pick-shot,.drop{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 20px;border-radius:14px;border:2px dashed #3d2be0;color:#3d2be0;font-weight:700;background:none;overflow:hidden}
+.pick-shot input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;cursor:pointer}
+.pick-shot:has(:focus-visible){outline:3px solid #0a84ff;outline-offset:3px}
+.pick-shot:hover,.drop:hover{background:#3d2be014}
+.drop{border:0;color:inherit;text-decoration:underline;text-underline-offset:4px}
+.field .tick{display:flex;align-items:flex-start;gap:12px;margin-top:10px;padding:10px 0;line-height:1.45;cursor:pointer}
+.field .tick input{flex:none;width:24px;height:24px;min-height:0;margin:0;padding:0;border-radius:7px;accent-color:#3d2be0}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.doc form .btn{justify-self:start}
+.btn[disabled]{opacity:.55;cursor:default;transform:none}
+.doc .bad{border-left:4px solid #d3262f;padding:4px 0 4px 14px;font-weight:600}
+.doc .bad:empty{display:none}
+.doc .sent h2{font-size:clamp(26px,4vw,34px)}
+.doc .sent .btn{margin-top:22px}
+@media(max-width:560px){.pair{grid-template-columns:minmax(0,1fr)}.doc form .btn{width:100%}}
+@media(prefers-color-scheme:dark){
+  .doc .opt,.field small,.doc .hush{color:#a6aedb}.kinds label{border-color:#3a4070}.kinds label:has(:checked){border-color:#9db4ff;background:#1d2350;color:#dfe4ff}
+  .field input,.field textarea{border-color:#5d659c}.field input:focus,.field textarea:focus{border-color:#9db4ff}.doc .bad{border-color:#ff7b81}
+  .pick-shot{border-color:#9db4ff;color:#9db4ff}.field #shotView{border-color:#3a4070}
+}
 @media print{.top,.foot,.doc aside{display:none}.doc .title{background:none;color:#000;padding:0}.doc .title p{color:#000}}
